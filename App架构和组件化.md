@@ -5,7 +5,7 @@
 
 ## iOS系统架构回顾
 
-![](https://raw.githubusercontent.com/Lobster-King/AppArticles/master/Architecture/ios-architecture.png)
+![](https://github.com/BranPeng/AppArticlesComponents/blob/master/images/ios-architecture.png)
 
 如上图所示，经典的iOS系统架构分为四层，自下而上分为核心操作系统层、核心服务层、媒体层、用户交互层。
 
@@ -40,14 +40,14 @@
 
 经过分析梳理，我们很容易能够画出如下的应用架构图，图中每层都标出了该层大致包含哪些内容。
 
-![](https://raw.githubusercontent.com/Lobster-King/AppArticles/master/Architecture/app-architecture.png)
+![](https://github.com/BranPeng/AppArticlesComponents/blob/master/images/app-architecture.png)
 
 图中，我们按照“盖大楼”的思路，进一步抽象罗列出了一个App应该包含哪些结构。
 
 ## 应用架构实施落地
 在iOS平台中，我们一般会通过Cocoapods去管理、集成自己的组件。按照工厂化生产App的理念，结合Cocoapods我画出了如下的App集成图。
 
-![](https://raw.githubusercontent.com/Lobster-King/AppArticles/master/Architecture/apps-pod-spec.png)  
+![](https://github.com/BranPeng/AppArticlesComponents/blob/master/images/apps-pod-spec.png)  
 
 * **基础模块**：因模块高度独立，且高频使用，若公司内部有多个App同时需要依赖，建议单独创建私有库Specs。
 * **公共业务模块**：功能相对独立，根据业务需求来决定是否单独创建私有库Specs。
@@ -69,7 +69,7 @@
 ## 解决横向依赖
 * **通用组件层的横向依赖**。  
 
-![](https://raw.githubusercontent.com/Lobster-King/AppArticles/master/Architecture/app-service.png)  
+![](https://github.com/BranPeng/AppArticlesComponents/blob/master/images/app-service.png)  
 
 通过上图可以发现，首页组件实际只是获取了登录态，但登录模块没有提供对应服务，则只能通过引用头文件的方式把该组件import进来，两者耦合在一起。  
 
